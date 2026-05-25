@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.OData;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using NLog.Web;
 using OwaspHeaders.Core.Enums;
 using OwaspHeaders.Core.Extensions;
 using OwaspHeaders.Core.Models;
@@ -30,10 +31,13 @@ using VueCliMiddleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+builder.Host.UseNLog();
+
 var modelBuilder = ODataModelBuilderFactory.Create();
 
 builder.Services.AddControllers(options => {
-    options.Filters.Add(new GlobalExceptionFilter());
+    options.Filters.Add<GlobalExceptionFilter>();
 }).AddOData(
     options => options.Select().Filter().OrderBy().Expand().Count().SetMaxTop(null).AddRouteComponents(
         "odata",

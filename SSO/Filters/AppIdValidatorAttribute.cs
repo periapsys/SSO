@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using SSO.Domain.Management.Interfaces;
-using System.Security.Claims;
 
 namespace SSO.Filters
 {

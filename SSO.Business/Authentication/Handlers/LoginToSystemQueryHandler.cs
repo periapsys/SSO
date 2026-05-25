@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.Extensions.Logging;
 using SSO.Business.Authentication.Queries;
 using SSO.Domain.Authentication.Interfaces;
 using SSO.Domain.Management.Interfaces;
@@ -18,6 +19,7 @@ namespace SSO.Business.Authentication.Handlers
         readonly IUserRoleRepository _userRoleRepo;
         readonly IGroupRoleRepository _groupRoleRepo;
         readonly IRealmRepository _realmRepo;
+        readonly ILogger<LoginToSystemQueryHandler> _logger;
         readonly ServiceFactory _authServiceFactory;
         readonly Users.RepositoryFactory _userRepoFactory;
         readonly JwtSecretService _jwtSecretService;
@@ -27,6 +29,7 @@ namespace SSO.Business.Authentication.Handlers
             IApplicationRepository applicationRepository, IApplicationRoleRepository roleRepo, IUserRoleRepository userRoleRepo,
             IGroupRoleRepository groupRoleRepository,
             IRealmRepository realmRepository,
+            ILogger<LoginToSystemQueryHandler> logger,
             ServiceFactory authServiceFactory, Users.RepositoryFactory userRepoFactory,
             JwtSecretService jwtSecretService, RsaKeyService rsaKeyService)
         {
@@ -37,6 +40,7 @@ namespace SSO.Business.Authentication.Handlers
             _userRoleRepo = userRoleRepo;
             _groupRoleRepo = groupRoleRepository;
             _realmRepo = realmRepository;
+            _logger = logger;
             _authServiceFactory = authServiceFactory;
             _userRepoFactory = userRepoFactory;
             _jwtSecretService = jwtSecretService;
@@ -45,7 +49,9 @@ namespace SSO.Business.Authentication.Handlers
 
         public async Task<TokenDto> Handle(LoginToSystemQuery request, CancellationToken cancellationToken)
         {
-           var root = await _applicationRepository.FindOne(
+            _logger.LogDebug($"username: {request.Username}");
+
+            var root = await _applicationRepository.FindOne(
                 x => request.RealmId.HasValue ?
                         x.RealmId == request.RealmId && x.Name == "root" :
                         x.Realm.Name == "Default" && x.Name == "root"
@@ -57,6 +63,10 @@ namespace SSO.Business.Authentication.Handlers
             var isLdap = await _realmRepo.Any(x => x.RealmId == root.RealmId && x.IdpSettingsCollection.Any(y => y.IdentityProvider == IdentityProvider.LDAP));
             var authenticationService = await _authServiceFactory.GetService(root.RealmId);
             var userRepo = await _userRepoFactory.GetRepository(root.RealmId);
+
+            _logger.LogDebug($"isLdap: {isLdap}");
+            _logger.LogDebug($"authenticationService: {authenticationService.GetType()}");
+            _logger.LogDebug($"userRepo: {userRepo.GetType()}");
 
             await authenticationService.Login(request.Username, request.Password, root);
 
