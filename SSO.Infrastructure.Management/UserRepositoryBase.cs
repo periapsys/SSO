@@ -44,18 +44,20 @@ namespace SSO.Infrastructure.Management
             return await _context.ApplicationUsers.FirstOrDefaultAsync(predicate);
         }
 
-        public async Task<IEnumerable<Application>> GetApplications(Guid userId)
+        public async Task<IEnumerable<Application>> GetApplications(Guid userId, Guid? realmId)
         {
             var userApps = from ur in _context.UserRoles.Where(x => x.UserId == userId.ToString())
                        join r in _context.Roles on ur.RoleId equals r.Id
                        join a in _context.Applications on r.ApplicationId equals a.ApplicationId
-                       select a;
+                       where realmId == null || a.RealmId == realmId.Value
+                        select a;
 
             var groupApps = from ug in _context.GroupUsers.Where(x => x.UserId == userId.ToString())
                              join gr in _context.GroupRoles on ug.GroupId equals gr.GroupId
                              join r in _context.Roles on gr.RoleId equals r.Id
                              join a in _context.Applications on r.ApplicationId equals a.ApplicationId
-                             select a;
+                            where realmId == null || a.RealmId == realmId.Value
+                            select a;
 
             return await userApps.Union(groupApps).Distinct().ToListAsync();
         }
@@ -70,11 +72,12 @@ namespace SSO.Infrastructure.Management
             return user;
         }
 
-        public async Task<IEnumerable<Group>> GetGroups(Guid userId)
+        public async Task<IEnumerable<Group>> GetGroups(Guid userId, Guid? realmId)
         {
             var groups = _context.GroupUsers
                             .Include(x => x.Group)
                             .Where(x => x.UserId == userId.ToString())
+                            .Where(x => realmId == null || x.Group.RealmId == realmId.Value)
                             .Select(x => x.Group);
 
             return await groups.Distinct().ToListAsync();

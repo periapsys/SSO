@@ -31,7 +31,8 @@ namespace SSO.Controllers
         [ProducesResponseType(typeof(IEnumerable<GroupDto>), 200)]
         public async Task<IActionResult> Get([FromRoute] UserIdDto form)
         {
-            var param = new GetUserGroupsQuery { UserId = form.UserId!.Value };
+            var realmId = new Guid(User.Claims.First(x => x.Type == "realm").Value);
+            var param = new GetUserGroupsQuery { UserId = form.UserId!.Value, RealmId = realmId };
 
             var res = await _mediator.Send(param);
 

@@ -74,7 +74,7 @@ namespace SSO.Business.Authentication.Handlers
 
             var roles = await _userRoleRepo.Roles(request.Username, request.ApplicationId!.Value);
 
-            var groups = await userRepo.GetGroups(new Guid(user.Id));
+            var groups = await userRepo.GetGroups(new Guid(user.Id), default);
             foreach (var group in groups)
                 roles = roles.Union(await _groupRoleRepo.Roles(group.GroupId, app.ApplicationId));
 

@@ -20,7 +20,7 @@ namespace SSO.Business.UserGroups.Handlers
         {
             var userRepo = await _userRepoFactory.GetRepository();
 
-            var res = await userRepo.GetGroups(request.UserId);
+            var res = await userRepo.GetGroups(request.UserId, request.RealmId);
 
             return _mapper.Map<IEnumerable<GroupDto>>(res.OrderBy(x => x.Name));
         }

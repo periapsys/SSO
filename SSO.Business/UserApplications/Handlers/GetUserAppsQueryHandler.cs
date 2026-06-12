@@ -21,7 +21,7 @@ namespace SSO.Business.UserApplications.Handlers
         {
             var userRepo = await _userRepoFactory.GetRepository();
 
-            var res = await userRepo.GetApplications(request.UserId);
+            var res = await userRepo.GetApplications(request.UserId, request.RealmId);
 
             return _mapper.Map<IEnumerable<ApplicationDto>>(res.OrderBy(x => x.Name));
         }

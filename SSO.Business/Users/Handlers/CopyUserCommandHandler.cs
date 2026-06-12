@@ -55,12 +55,12 @@ namespace SSO.Business.Users.Handlers
                 await _realmUserRepository.Add(new RealmUser { RealmId = request.RealmId, UserId = newUser.Id });
 
             // Apps
-            var apps = await userRepo.GetApplications(new Guid(srcUser.Id));
+            var apps = await userRepo.GetApplications(new Guid(srcUser.Id), request.RealmId);
 
             // Clear apps associated to the user being updated (existing user)
             if (existingUser != null)
             {
-                var exApps = await userRepo.GetApplications(new Guid(existingUser.Id));
+                var exApps = await userRepo.GetApplications(new Guid(existingUser.Id), request.RealmId);
 
                 foreach (var app in exApps)
                 {
@@ -83,7 +83,7 @@ namespace SSO.Business.Users.Handlers
             await _userRoleRepository.AddRoles(new Guid(newUser.Id), newRoles);
 
             // User groups
-            var groups = await userRepo.GetGroups(new Guid(srcUser.Id));
+            var groups = await userRepo.GetGroups(new Guid(srcUser.Id), request.RealmId);
             if (existingUser != null)
                 await groupUserRepo.RemoveRange(x => x.UserId == existingUser.Id, false);
 

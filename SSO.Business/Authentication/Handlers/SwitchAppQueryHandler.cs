@@ -49,7 +49,7 @@ namespace SSO.Business.Authentication.Handlers
             if (user is null)
                 throw new UnauthorizedAccessException("User not found.");
 
-            var apps = await userRepo.GetApplications(new Guid(userId));
+            var apps = await userRepo.GetApplications(new Guid(userId), default);
             var app = apps.FirstOrDefault(x => x.ApplicationId == request.ApplicationId);
 
             if (app is null)
@@ -63,7 +63,7 @@ namespace SSO.Business.Authentication.Handlers
 
             var roles = await _userRoleRepo.Roles(user.UserName, request.ApplicationId.Value);
 
-            var groups = await userRepo.GetGroups(new Guid(user.Id));
+            var groups = await userRepo.GetGroups(new Guid(user.Id), default);
             foreach (var group in groups)
                 roles = roles.Union(await _groupRoleRepo.Roles(group.GroupId, request.ApplicationId.Value));
 
