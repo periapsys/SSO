@@ -114,7 +114,7 @@ namespace SSO.Controllers
         [HttpGet("logout")]
         [EnableCors("AllowAnyOrigin")]
         [ApiExplorerSettings(GroupName = "System")]
-        public async Task<IActionResult> Logout([FromQuery] Guid? applicationId, [FromQuery, Url(ErrorMessage = "Not a valid Uri.")] string? callbackUrl)
+        public async Task<IActionResult> Logout([FromQuery] Guid? applicationId, [FromQuery, Url(ErrorMessage = "Not a valid Uri.")] string? callbackUrl, [FromQuery] Guid? realmId)
         {
             Response.Cookies.Delete("token");
             Response.Cookies.Delete("system");
@@ -122,7 +122,7 @@ namespace SSO.Controllers
             if (applicationId is not null && callbackUrl is not null)
                 return await Init(new InitLoginQuery { ApplicationId = applicationId, CallbackUrl = callbackUrl });
 
-            return Redirect($"{Request.Scheme}://{Request.Host}");
+            return Redirect($"{Request.Scheme}://{Request.Host}" + (realmId.HasValue ? $"?realm={realmId}" : ""));
         }
 
         /// <summary>

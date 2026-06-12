@@ -1,6 +1,7 @@
 import { createWebHistory, createRouter } from "vue-router";
 import { canActivate } from '@/services/auth-guard.service';
 import Cookies from 'js-cookie';
+import { jwtDecode } from 'jwt-decode';
 
 const routes = [
     {
@@ -34,14 +35,18 @@ const routes = [
         beforeEnter(to, from, next) {
             Cookies.remove("appId");
             Cookies.remove("token");
-            Cookies.remove("system");
 
             let baseUrl = process.env.VUE_APP_API_URL ?? '';
             if (to.query.applicationId && to.query.callbackUrl) {
                 window.location.href = `${baseUrl}/api/authentication/logout?applicationId=${to.query.applicationId}&callbackurl=${to.query.callbackUrl}`;
             }
             else {
-                window.location.href = `${baseUrl}/api/authentication/logout`;
+                const token = Cookies.get("system");
+                const decoded = jwtDecode(token);
+
+                Cookies.remove("system");
+
+                window.location.href = `${baseUrl}/api/authentication/logout?realmId=${decoded.realm}`;
             }
         }
     },
