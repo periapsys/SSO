@@ -144,15 +144,18 @@ namespace SSO.Controllers
         /// Request for password recovery
         /// </summary>
         /// <param name="param"></param>
+        /// <param name="realm"></param>
         /// <returns></returns>
         [HttpPost("forgotpassword")]
-        public async Task<IActionResult> ForgotPassword([FromBody] PasswordRecoveryCommand param)
+        public async Task<IActionResult> ForgotPassword([FromBody] PasswordRecoveryCommand param, [FromQuery] Guid? realm, [FromQuery] Guid? appId)
         {
             var baseUrl = !string.IsNullOrEmpty(Request.Headers["Referer"])
                     ? new Uri(Request.Headers["Referer"].ToString()).GetLeftPart(UriPartial.Authority)
                     : $"{Request.Scheme}://{Request.Host}";
 
             param.BaseUrl = baseUrl;
+            param.RealmId = realm;
+            param.AppId = appId;
 
             await _mediator.Send(new ValidateCaptchaQuery { Captcha = param.Captcha });
 

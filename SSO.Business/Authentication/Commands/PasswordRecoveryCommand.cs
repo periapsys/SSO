@@ -13,6 +13,9 @@ namespace SSO.Business.Authentication.Commands
         public Guid? RealmId { get; set; }
 
         [JsonIgnore]
+        public Guid? AppId { get; set; }
+
+        [JsonIgnore]
         public string? BaseUrl { get; set; }
     }
 }

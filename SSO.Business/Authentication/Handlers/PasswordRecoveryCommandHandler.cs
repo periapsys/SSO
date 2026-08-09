@@ -15,6 +15,7 @@ namespace SSO.Business.Authentication.Handlers
     public class PasswordRecoveryCommandHandler : IRequestHandler<PasswordRecoveryCommand, Unit>
     {
         readonly IMemoryCache _cache;
+        readonly IApplicationRepository _applicationRepository;
         readonly IRealmRepository _realmRepository;
         readonly UserManager<ApplicationUser> _userManager;
         readonly MailerService _mailerService;
@@ -22,6 +23,7 @@ namespace SSO.Business.Authentication.Handlers
         readonly RsaKeyService _rsaKeyService;
 
         public PasswordRecoveryCommandHandler(IMemoryCache cache, 
+            IApplicationRepository applicationRepository,
             IRealmRepository realmRepository, 
             UserManager<ApplicationUser> userManager,
             MailerService mailerService,
@@ -29,6 +31,7 @@ namespace SSO.Business.Authentication.Handlers
             RsaKeyService rsaKeyService)
         {
             _cache = cache;
+            _applicationRepository = applicationRepository;
             _realmRepository = realmRepository;
             _userManager = userManager;
             _mailerService = mailerService;
@@ -39,6 +42,8 @@ namespace SSO.Business.Authentication.Handlers
         public async Task<Unit> Handle(PasswordRecoveryCommand request, CancellationToken cancellationToken)
         {
             var realm = await _realmRepository.FindOne(x => x.RealmId == request.RealmId);
+
+            realm ??= (await _applicationRepository.FindOne(x => x.ApplicationId == request.AppId))?.Realm;
             realm ??= await _realmRepository.FindOne(x => x.Name == "Default");
 
             var user = await _userManager.FindByEmailAsync(request.Email);
