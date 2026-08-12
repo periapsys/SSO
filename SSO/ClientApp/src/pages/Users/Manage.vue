@@ -100,11 +100,11 @@
                                                 </button>
                                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                                     <li>
-                                                        <router-link :to="'/users/edit/' + i.userId"
+                                                        <router-link :to="'/main/users/edit/' + i.userId"
                                                             class="dropdown-item">Edit/View</router-link>
                                                     </li>
                                                     <li v-if="isInIdp('Default')">
-                                                        <router-link :to="'/users/copy/' + i.userId"
+                                                        <router-link :to="'/main/users/copy/' + i.userId"
                                                             class="dropdown-item">Copy</router-link>
                                                     </li>
                                                     <li>
