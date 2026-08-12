@@ -4,8 +4,8 @@ function init(route) {
         r.classList.remove("active");
 
         if (!r.href.includes("#")) {
-            if (r.pathname == "/" && window.location.href === (window.location.origin + "/")
-                || (window.location.href.includes(r.pathname) && r.pathname != "/")) {
+            if (r.pathname == "/main" && window.location.href === (window.location.origin + "/main")
+                || (window.location.href.includes(r.pathname) && r.pathname != "/main")) {
                 r.classList.add("active");
             }
         }

@@ -83,11 +83,11 @@
                                                 </button>
                                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                                     <li>
-                                                        <router-link :to="'/applications/edit/' + i.applicationId"
+                                                        <router-link :to="'/main/applications/edit/' + i.applicationId"
                                                             class="dropdown-item">Edit/View</router-link>
                                                     </li>
                                                     <li>
-                                                        <router-link :to="'/applications/copy/' + i.applicationId"
+                                                        <router-link :to="'/main/applications/copy/' + i.applicationId"
                                                             class="dropdown-item">Copy</router-link>
                                                     </li>
                                                     <li>
@@ -140,7 +140,6 @@
 </template>
 
 <script>
-import * as navbar from "@/services/navbar.service";
 import { searchApp, deleteApp } from "@/services/application.service";
 import { emitter } from "@/services/emitter.service";
 import { pagination } from "@/services/pagination.service";
@@ -153,8 +152,6 @@ export default {
         pagination: new Object(),
     }),
     mounted() {
-        navbar.init(window.location.pathname);
-
         this.pagination.currentPage = 1;
         this.pagination.pageSize = 15;
 

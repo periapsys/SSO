@@ -97,11 +97,11 @@
                             <div id="submenu-1" class="collapse submenu submenu-1" data-bs-parent="#menu-accordion">
                                 <ul class="submenu-list list-unstyled">
                                     <li class="submenu-item">
-                                        <router-link to="/applications/new" class="submenu-link">Create
+                                        <router-link to="/main/applications/new" class="submenu-link">Create
                                             New</router-link>
                                     </li>
                                     <li class="submenu-item">
-                                        <router-link to="/applications" class="submenu-link">Manage</router-link>
+                                        <router-link to="/main/applications" class="submenu-link">Manage</router-link>
                                     </li>
                                 </ul>
                             </div>
@@ -128,10 +128,10 @@
                             <div id="submenu-2" class="collapse submenu submenu-1" data-bs-parent="#menu-accordion">
                                 <ul class="submenu-list list-unstyled">
                                     <li class="submenu-item">
-                                        <router-link to="/users/new" class="submenu-link">Create New</router-link>
+                                        <router-link to="/main/users/new" class="submenu-link">Create New</router-link>
                                     </li>
                                     <li class="submenu-item">
-                                        <router-link to="/users" class="submenu-link">Manage</router-link>
+                                        <router-link to="/main/users" class="submenu-link">Manage</router-link>
                                     </li>
                                 </ul>
                             </div>
@@ -158,10 +158,10 @@
                             <div id="submenu-3" class="collapse submenu submenu-1" data-bs-parent="#menu-accordion">
                                 <ul class="submenu-list list-unstyled">
                                     <li class="submenu-item">
-                                        <router-link to="/groups/new" class="submenu-link">Create New</router-link>
+                                        <router-link to="/main/groups/new" class="submenu-link">Create New</router-link>
                                     </li>
                                     <li class="submenu-item">
-                                        <router-link to="/groups" class="submenu-link">Manage</router-link>
+                                        <router-link to="/main/groups" class="submenu-link">Manage</router-link>
                                     </li>
                                 </ul>
                             </div>
@@ -176,7 +176,7 @@
                             <!--//nav-item-->
                             <li class="nav-item">
                                 <!--//Bootstrap Icons: https://icons.getbootstrap.com/ -->
-                                <router-link to="/settings" class="nav-link">
+                                <router-link to="/main/settings" class="nav-link">
                                     <span class="nav-icon">
                                         <i class="bi bi-gear"></i>
                                     </span>

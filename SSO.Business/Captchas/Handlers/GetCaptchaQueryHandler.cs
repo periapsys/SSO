@@ -24,7 +24,7 @@ namespace SSO.Business.Captchas.Handlers
             }
 
             var text = new string(chars);
-            var id = request.Id ?? Guid.NewGuid();
+            var id = request.Id ?? Guid.NewGuid().ToString();
 
             _cache.Set($"captcha:{id}", text, TimeSpan.FromMinutes(5));
 

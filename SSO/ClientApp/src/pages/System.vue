@@ -54,8 +54,6 @@ export default {
 		modal: null,
 	}),
 	created() {
-		document.title = 'Login | System';
-
 		const params = new URLSearchParams(window.location.search);
 		this.realm = params.get('realm');
 	},

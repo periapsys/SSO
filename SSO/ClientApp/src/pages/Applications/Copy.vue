@@ -65,13 +65,12 @@
 <script>
 import { copyApp } from "@/services/application.service";
 import { emitter } from "@/services/emitter.service";
-import * as navbar from "@/services/navbar.service";
+
 export default {
     data: () => ({
         application: new Object(),
     }),
     mounted() {
-        navbar.init(window.location.pathname);
     },
     methods: {
         onSubmit() {

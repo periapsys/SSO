@@ -22,7 +22,7 @@ namespace SSO.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        public async Task<IActionResult> Get([FromQuery] Guid? id)
+        public async Task<IActionResult> Get([FromQuery] string? id)
         {
             var param = new GetCaptchaQuery { Id = id };
             var result = await _mediator.Send(param);

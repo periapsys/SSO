@@ -4,6 +4,6 @@ namespace SSO.Business.Captchas.Queries
 {
     public class GetCaptchaQuery : IRequest<GetCaptchaResult>
     {
-        public Guid? Id { get; set; }
+        public string? Id { get; set; }
     }
 }

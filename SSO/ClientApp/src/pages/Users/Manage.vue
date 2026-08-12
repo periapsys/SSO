@@ -159,7 +159,6 @@
 </template>
 
 <script>
-import * as navbar from "@/services/navbar.service";
 import { getTokenInfo } from '@/services/account.service';
 import { searchUser, deleteUser } from "@/services/user.service";
 import { emitter } from "@/services/emitter.service";
@@ -174,8 +173,6 @@ export default {
         pagination: new Object(),
     }),
     mounted() {
-        navbar.init(window.location.pathname);
-
         this.pagination.currentPage = 1;
         this.pagination.pageSize = 15;
 

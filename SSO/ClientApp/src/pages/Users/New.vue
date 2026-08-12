@@ -108,14 +108,12 @@
 <script>
 import { addUser } from "@/services/user.service";
 import { emitter } from "@/services/emitter.service";
-import * as navbar from "@/services/navbar.service";
 export default {
     data: () => ({
         user: new Object(),
         errorMessage: '---'
     }),
     mounted() {
-        navbar.init(window.location.pathname);
     },
     methods: {
         toggleViewKey(param) {

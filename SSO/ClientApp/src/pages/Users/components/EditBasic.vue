@@ -83,14 +83,12 @@
 import { getTokenInfo } from '@/services/account.service';
 import { updateUser } from "@/services/user.service";
 import { emitter } from "@/services/emitter.service";
-import * as navbar from "@/services/navbar.service";
 export default {
     props: ["user"],
     data: () => ({
         errorMessage: '---'
     }),
     mounted() {
-        navbar.init(window.location.pathname);
     },
     methods: {
         toggleViewKey(param) {
