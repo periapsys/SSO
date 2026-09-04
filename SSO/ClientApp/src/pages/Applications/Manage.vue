@@ -24,7 +24,7 @@
                             <!--//col-->
 
                             <div class="col-auto">
-                                <router-link to="/applications/new" class="btn app-btn-primary"><i
+                                <router-link to="/main/applications/new" class="btn app-btn-primary"><i
                                         class="bi bi-plus-lg"></i>&nbsp;Create
                                     New</router-link>
                             </div>
