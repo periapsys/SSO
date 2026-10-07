@@ -98,7 +98,7 @@ namespace SSO.Business.Authentication.Handlers
                     claims.Add(new Claim("permissions", p.Value));
             }
 
-            var expires = DateTime.Now.AddMinutes(app.TokenExpiration);
+            var expires = DateTime.UtcNow.AddMinutes(app.TokenExpiration);
             var token = _tokenService.GenerateToken(new ClaimsIdentity(claims), expires, app.Name);
 
             var id = Guid.NewGuid();

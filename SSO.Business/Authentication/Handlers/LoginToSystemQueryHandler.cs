@@ -120,7 +120,7 @@ namespace SSO.Business.Authentication.Handlers
                 }
             }
 
-            var expires = DateTime.Now.AddMinutes(root.TokenExpiration);
+            var expires = DateTime.UtcNow.AddMinutes(root.TokenExpiration);
             var token = _tokenService.GenerateToken(new ClaimsIdentity(claims), expires);
 
             return new TokenDto { AccessToken = token, Expires = expires };
