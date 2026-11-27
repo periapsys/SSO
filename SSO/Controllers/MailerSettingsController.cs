@@ -1,8 +1,10 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SSO.Business.MailerSettings.Commands;
-using SSO.Business.MailerSettings.Queries;
+using SSO.Business.MailerSettings.Commands.ModifyMailerSettings;
+using SSO.Business.MailerSettings.Commands.RemoveMailerSettings;
+using SSO.Business.MailerSettings.Queries.GetMailerSettings;
+using SSO.Business.MailerSettings.Queries.TestMailerSettings;
 
 namespace SSO.Controllers
 {

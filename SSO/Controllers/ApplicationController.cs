@@ -3,10 +3,13 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using Microsoft.AspNetCore.OData.Routing.Attributes;
-using Microsoft.EntityFrameworkCore;
 using SSO.Business.Applications;
-using SSO.Business.Applications.Commands;
-using SSO.Business.Applications.Queries;
+using SSO.Business.Applications.Commands.CopyApp;
+using SSO.Business.Applications.Commands.CreateApp;
+using SSO.Business.Applications.Commands.RemoveApp;
+using SSO.Business.Applications.Commands.UpdateApp;
+using SSO.Business.Applications.Queries.GetAppById;
+using SSO.Business.Applications.Queries.GetApplications;
 using SSO.Filters;
 using System.Security.Claims;
 

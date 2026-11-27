@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.Realms;
-using SSO.Business.Realms.Queries;
+using SSO.Business.Realms.Queries.GetRealmById;
 
 namespace SSO.Controllers
 {

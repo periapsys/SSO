@@ -12,8 +12,8 @@ using OwaspHeaders.Core.Extensions;
 using OwaspHeaders.Core.Models;
 using SSO;
 using SSO.Business;
-using SSO.Business.Authentication.Handlers;
-using SSO.Business.Mappings;
+using SSO.Business.Applications;
+using SSO.Business.Authentication.Queries.Login;
 using SSO.Domain.Management.Interfaces;
 using SSO.Filters;
 using SSO.Infrastructure;
@@ -55,7 +55,7 @@ else
     builder.Services.ApplySqlServerServiceCollection(builder.Configuration);
 
 builder.Services.AddMemoryCache();
-builder.Services.AddAutoMapper(typeof(ApplicationProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
 
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<LoginQueryHandler>());
 

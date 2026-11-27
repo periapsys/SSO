@@ -2,9 +2,11 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.Accounts;
-using SSO.Business.Accounts.Commands;
-using SSO.Business.Accounts.Queries;
-using SSO.Business.UserApplications.Queries;
+using SSO.Business.Accounts.Commands.ChangePassword;
+using SSO.Business.Accounts.Commands.Disable2fa;
+using SSO.Business.Accounts.Commands.Generate2faQrCode;
+using SSO.Business.Accounts.Queries.GetAccountByUserId;
+using SSO.Business.UserApplications.Queries.GetUserApps;
 using SSO.Domain.Models;
 using System.Security.Claims;
 

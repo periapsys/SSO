@@ -4,8 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using Microsoft.AspNetCore.OData.Routing.Attributes;
 using SSO.Business.Groups;
-using SSO.Business.Groups.Commands;
-using SSO.Business.Groups.Queries;
+using SSO.Business.Groups.Commands.CreateGroup;
+using SSO.Business.Groups.Commands.RemoveGroup;
+using SSO.Business.Groups.Commands.UpdateGroup;
+using SSO.Business.Groups.Queries.GetGroupById;
+using SSO.Business.Groups.Queries.GetGroups;
 using SSO.Filters;
 using System.Security.Claims;
 

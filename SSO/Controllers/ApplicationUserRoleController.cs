@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.ApplicationRoles;
 using SSO.Business.ApplicationUserRoles;
-using SSO.Business.ApplicationUserRoles.Commands;
-using SSO.Business.ApplicationUserRoles.Queries;
+using SSO.Business.ApplicationUserRoles.Commands.UpdateAppUserRoles;
+using SSO.Business.ApplicationUserRoles.Queries.GetAppUserRoles;
 using SSO.Filters;
 using System.ComponentModel.DataAnnotations;
 

@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.Applications;
-using SSO.Business.UserApplications.Queries;
+using SSO.Business.UserApplications.Queries.GetUserApps;
 using SSO.Business.Users;
 using SSO.Filters;
 

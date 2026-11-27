@@ -2,8 +2,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.ApplicationCallbacks;
-using SSO.Business.ApplicationCallbacks.Commands;
-using SSO.Business.ApplicationCallbacks.Queries;
+using SSO.Business.ApplicationCallbacks.Commands.CreateAppCallback;
+using SSO.Business.ApplicationCallbacks.Commands.RemoveAppCallback;
+using SSO.Business.ApplicationCallbacks.Queries.GetAppCallbacksByAppId;
 using SSO.Business.Applications;
 using SSO.Filters;
 using System.ComponentModel.DataAnnotations;

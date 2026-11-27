@@ -2,8 +2,9 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
-using SSO.Business.GroupUsers.Commands;
-using SSO.Business.GroupUsers.Queries;
+using SSO.Business.GroupUsers.Commands.CreateGroupUser;
+using SSO.Business.GroupUsers.Commands.RemoveGroupUser;
+using SSO.Business.GroupUsers.Queries.GetUsersByGroupId;
 using SSO.Business.Users;
 
 namespace SSO.Controllers

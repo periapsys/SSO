@@ -1,6 +1,6 @@
 ﻿using MediatR;
 using Microsoft.Extensions.Diagnostics.HealthChecks;
-using SSO.Business.Versions.Queries;
+using SSO.Business.Versions.Queries.GetLatestVersion;
 using SSO.Domain.Interfaces;
 using System.Globalization;
 

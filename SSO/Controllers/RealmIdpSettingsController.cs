@@ -2,8 +2,9 @@
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SSO.Business.RealmIdpSettings.Commands;
-using SSO.Business.RealmIdpSettings.Queries;
+using SSO.Business.RealmIdpSettings.Commands.ModifyRealmLdapSettings;
+using SSO.Business.RealmIdpSettings.Commands.RemoveRealmIdpSettings;
+using SSO.Business.RealmIdpSettings.Queries.TestLdapSettings;
 using SSO.Infrastructure.LDAP.Models;
 using SSO.Infrastructure.Settings.Enums;
 

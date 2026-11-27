@@ -2,8 +2,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.ApplicationGroupRoles;
-using SSO.Business.ApplicationGroupRoles.Commands;
-using SSO.Business.ApplicationGroupRoles.Queries;
+using SSO.Business.ApplicationGroupRoles.Commands.UpdateGroupRoles;
+using SSO.Business.ApplicationGroupRoles.Queries.GetAppGroupRoles;
 using SSO.Business.ApplicationRoles;
 using SSO.Filters;
 using System.ComponentModel.DataAnnotations;

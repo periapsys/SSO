@@ -26,4 +26,8 @@
     <ProjectReference Include="..\SSO.Infrastructure.Settings\SSO.Infrastructure.Settings.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="GroupUsers\Handlers\" />
+  </ItemGroup>
+
 </Project>

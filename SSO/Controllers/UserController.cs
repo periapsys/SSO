@@ -3,8 +3,12 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using SSO.Business.Users;
-using SSO.Business.Users.Commands;
-using SSO.Business.Users.Queries;
+using SSO.Business.Users.Commands.CopyUser;
+using SSO.Business.Users.Commands.CreateUser;
+using SSO.Business.Users.Commands.RemoveUser;
+using SSO.Business.Users.Commands.UpdateUser;
+using SSO.Business.Users.Queries.GetUserById;
+using SSO.Business.Users.Queries.GetUsers;
 using SSO.Filters;
 using System.Security.Claims;
 

@@ -1,7 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.Captchas;
-using SSO.Business.Captchas.Queries;
+using SSO.Business.Captchas.Queries.GetCaptcha;
+using SSO.Business.Captchas.Queries.ValidateCaptcha;
 
 namespace SSO.Controllers
 {
