@@ -5,7 +5,7 @@
                 <div class="app-header-content">
                     <div class="row justify-content-between align-items-center">
                         <div class="col-auto">
-                            <a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none" href="#"
+                            <a id="sidepanel-toggler" class="sidepanel-toggler d-inline-block d-xl-none"
                                 @click="onMenuClick()">
                                 <i class="fas fa-bars"></i>
                             </a>
