@@ -11,33 +11,33 @@
                 <div class="app-card-body">
                     <form class="settings-form" @submit.prevent="onSubmit" ref="form">
                         <div class="mb-3">
-                            <label for="setting-input-2" class="form-label">SMTP Server*</label>
-                            <input class="form-control" required autocomplete="off" v-model="mailSettings.smtpServer" />
+                            <label for="smtpServer" class="form-label">SMTP Server*</label>
+                            <input id="smtpServer" class="form-control" required autocomplete="off" v-model="mailSettings.smtpServer" />
                         </div>
                         <div class="mb-3">
-                            <label for="setting-input-2" class="form-label">Port*</label>
-                            <input class="form-control" required autocomplete="off" v-model="mailSettings.port"
+                            <label for="port" class="form-label">Port*</label>
+                            <input id="port" class="form-control" required autocomplete="off" v-model="mailSettings.port"
                                 type="number" />
                         </div>
                         <div class="mb-3">
-                            <label for="setting-input-2" class="form-label">Username*</label>
-                            <input class="form-control" required autocomplete="off" v-model="mailSettings.username"
+                            <label for="username" class="form-label">Username*</label>
+                            <input id="username" class="form-control" required autocomplete="off" v-model="mailSettings.username"
                                 type="email" />
                         </div>
                         <div class="mb-3">
-                            <label for="setting-input-2" class="form-label">Password*</label>
-                            <input class="form-control" required autocomplete="off" v-model="mailSettings.password"
+                            <label for="password" class="form-label">Password*</label>
+                            <input id="password" class="form-control" required autocomplete="off" v-model="mailSettings.password"
                                 type="password" />
                         </div>
                         <div class="form-check mb-3">
-                            <input class="form-check-input" type="checkbox" value="" v-model="mailSettings.enableSsl">
-                            <label class="form-label form-check-label" for="settings-checkbox-1">
+                            <input id="enableSsl" class="form-check-input" type="checkbox" value="" v-model="mailSettings.enableSsl">
+                            <label class="form-label form-check-label" for="enableSsl">
                                 Enable SSL
                             </label>
                         </div>
                         <div class="mb-3">
-                            <label for="setting-input-2" class="form-label">To Email</label>
-                            <input class="form-control" autocomplete="off" v-model="toEmail" type="email" />
+                            <label for="email" class="form-label">To Email</label>
+                            <input id="email" class="form-control" autocomplete="off" v-model="toEmail" type="email" />
                         </div>
                         <div class="row">
                             <div class="col-auto mt-2">

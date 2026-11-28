@@ -25,8 +25,8 @@
                         <div class="app-card-body">
                             <form class="settings-form" @submit.prevent="onSubmit">
                                 <div class="mb-3">
-                                    <label class="form-label">First name*</label>
-                                    <input v-model="user.firstName" type="text" class="form-control" minlength="3"
+                                    <label for="firstName" class="form-label">First name*</label>
+                                    <input id="firstName"v-model="user.firstName" type="text" class="form-control" minlength="3"
                                         maxlength="200" placeholder="First name" required autocomplete="off"
                                         ref="FirstName" />
                                     <div class="invalid-feedback">
@@ -34,8 +34,8 @@
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Last name*</label>
-                                    <input v-model="user.lastName" type="text" class="form-control" minlength="2"
+                                    <label for="lastName" class="form-label">Last name*</label>
+                                    <input id="lastName" v-model="user.lastName" type="text" class="form-control" minlength="2"
                                         maxlength="200" placeholder="Last name" required autocomplete="off"
                                         ref="LastName" />
                                     <div class="invalid-feedback">
@@ -43,23 +43,23 @@
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Email</label>
-                                    <input v-model="user.email" type="email" class="form-control" placeholder="Email"
+                                    <label for="email" class="form-label">Email</label>
+                                    <input id="email" v-model="user.email" type="email" class="form-control" placeholder="Email"
                                         autocomplete="off" ref="Email" />
                                     <div class="invalid-feedback">
                                         {{ errorMessage }}
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Username*</label>
-                                    <input v-model="user.username" class="form-control" minlength="1" maxlength="256"
+                                    <label for="username" class="form-label">Username*</label>
+                                    <input id="username" v-model="user.username" class="form-control" minlength="1" maxlength="256"
                                         placeholder="Username" required autocomplete="off" ref="Username" />
                                     <div class="invalid-feedback">
                                         {{ errorMessage }}
                                     </div>
                                 </div>
                                 <div class="mb-3">
-                                    <label class="form-label">Password*</label>
+                                    <label for="password" class="form-label">Password*</label>
                                     <div class="input-group">
                                         <input v-model="user.password" id="password" type="password" class="form-control"
                                             minlength="7" placeholder="Password" required autocomplete="off"
