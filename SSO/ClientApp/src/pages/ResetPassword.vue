@@ -10,6 +10,7 @@
 						<div class="mb-3">
 							<label for="new-password">New password</label>
 							<div class="input-group">
+								 <label for="new-password" class="visually-hidden">-</label>
 								<input type="password" id="new-password" class="form-control signin-password"
 									placeholder="New password" required="required" v-model="param.newPassword"
 									autocomplete="off" ref="NewPassword">
@@ -26,6 +27,7 @@
 						<div class="mb-3">
 							<label for="re-new-password">Repeat password</label>
 							<div class="input-group">
+								<label for="re-new-password" class="visually-hidden">-</label>
 								<input type="password" id="re-new-password" class="form-control signin-password"
 									placeholder="New password" required="required" v-model="param.repeatPassword"
 									autocomplete="off" ref="RepeatPassword">
@@ -46,7 +48,8 @@
 						</div>
 
 						<div class="input-group mb-4">
-							<input type="text" class="form-control" placeholder="Enter captcha" required="required"
+							<label for="captchaAnswer" class="visually-hidden">-</label>
+							<input id="captchaAnswer" type="text" class="form-control" placeholder="Enter captcha" required="required"
 								v-model="captchaAnswer" autocomplete="off">
 
 							<button class="btn btn-outline-secondary" type="button" @click="getCaptcha(this.captchaId)">

@@ -9,7 +9,7 @@
                 <div class="auth-form-container text-start">
                     <form class="auth-form login-form" @submit.prevent="submit()">
                         <div class="mb-3">
-                            <label for="email"></label>
+                            <label for="email" class="visually-hidden">Email</label>
                             <input id="email" class="form-control signin-email" placeholder="Email" type="email"
                                 required="required" v-model="email" autocomplete="off">
                         </div><!--//form-group-->                        
@@ -21,7 +21,7 @@
                         </div>
 
                         <div class="input-group mb-4">
-                            <label for="captchaAnswer"></label>
+                            <label for="captchaAnswer" class="visually-hidden">Captcha</label>
                             <input id="captchaAnswer" type="text" class="form-control" placeholder="Enter captcha" required="required"
                                 v-model="captchaAnswer" autocomplete="off">
 
