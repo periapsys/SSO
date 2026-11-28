@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using SSO.Business.ApplicationGroupRoles;
-using SSO.Business.ApplicationGroups.Commands;
-using SSO.Business.ApplicationGroups.Queries;
+using SSO.Business.ApplicationGroups.Commands.RemoveAppGroup;
+using SSO.Business.ApplicationGroups.Queries.GetGroupsByApplicationId;
 using SSO.Business.Groups;
 using SSO.Filters;
 

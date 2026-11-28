@@ -23,8 +23,7 @@
 						<div class="text-center">
 							<button type="submit" class="btn app-btn-primary w-100 theme-btn mx-auto">Log In</button>
 							<div class="auth-option text-center pt-5">
-								<router-link :to="{ name: 'ForgotPassword' }" class="text-link">Forgot
-									password?</router-link>
+								<a href="#" @click.prevent="forgotPassword()" class="text-link">Forgot password?</a>
 							</div>
 
 						</div>
@@ -55,8 +54,6 @@ export default {
 		modal: null,
 	}),
 	created() {
-		document.title = 'Login | System';
-
 		const params = new URLSearchParams(window.location.search);
 		this.realm = params.get('realm');
 	},
@@ -102,6 +99,10 @@ export default {
 		onModalClose() {
 			location.reload();
 		},
+
+		forgotPassword() {
+			this.$router.push({ name: 'ForgotPassword',  query: { ...this.$route.query } });
+		}
 	}
 }
 </script>

@@ -72,6 +72,7 @@
 import { loadCaptcha } from '@/services/captcha.service';
 import { resetPasswordInit, resetPassword } from "@/services/authentication.service";
 import { emitter } from '@/services/emitter.service';
+import { getVisitorId } from "@/services/fingerprint.service"
 export default {
 	data: () => ({
 		param: new Object(),
@@ -80,14 +81,15 @@ export default {
 		captchaId: '',
 		captchaAnswer: ''
 	}),
-	mounted() {
+	async mounted() {
+		const visitorId = await getVisitorId();
 		const query = this.$route.query;
 
 		this.param.userId = query.userId;
 		this.param.token = query.token;
 
 		resetPasswordInit(query.token).then(r => {
-			this.getCaptcha();
+			this.getCaptcha(visitorId);
 		}, err => {
 			this.$router.push("/404");
 		});
@@ -95,7 +97,7 @@ export default {
 	methods: {
 		submit() {
 			emitter.emit('showLoader', true);
-			
+
 			this.param.captcha = {
 				id: this.captchaId,
 				answer: this.captchaAnswer

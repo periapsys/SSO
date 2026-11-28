@@ -1,7 +1,8 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.Captchas;
-using SSO.Business.Captchas.Queries;
+using SSO.Business.Captchas.Queries.GetCaptcha;
+using SSO.Business.Captchas.Queries.ValidateCaptcha;
 
 namespace SSO.Controllers
 {
@@ -22,7 +23,7 @@ namespace SSO.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        public async Task<IActionResult> Get([FromQuery] Guid? id)
+        public async Task<IActionResult> Get([FromQuery] string? id)
         {
             var param = new GetCaptchaQuery { Id = id };
             var result = await _mediator.Send(param);

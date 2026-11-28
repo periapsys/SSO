@@ -1,11 +1,12 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using SSO.Business.ApplicationRoles.Queries;
 using SSO.Business.ApplicationRoles;
+using SSO.Business.ApplicationRoles.Commands.CreateAppRole;
+using SSO.Business.ApplicationRoles.Commands.RemoveAppRole;
+using SSO.Business.ApplicationRoles.Queries.GetAppRolesByAppId;
 using SSO.Business.Applications;
 using SSO.Filters;
-using SSO.Business.ApplicationRoles.Commands;
 
 namespace SSO.Controllers
 {

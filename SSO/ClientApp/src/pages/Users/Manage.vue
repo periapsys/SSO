@@ -24,7 +24,7 @@
                             <!--//col-->
 
                             <div class="col-auto">
-                                <router-link to="/users/new" class="btn app-btn-primary"><i
+                                <router-link to="/main/users/new" class="btn app-btn-primary"><i
                                         class="bi bi-plus-lg"></i>&nbsp;Create
                                     New</router-link>
                             </div>
@@ -100,11 +100,11 @@
                                                 </button>
                                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                                     <li>
-                                                        <router-link :to="'/users/edit/' + i.userId"
+                                                        <router-link :to="'/main/users/edit/' + i.userId"
                                                             class="dropdown-item">Edit/View</router-link>
                                                     </li>
                                                     <li v-if="isInIdp('Default')">
-                                                        <router-link :to="'/users/copy/' + i.userId"
+                                                        <router-link :to="'/main/users/copy/' + i.userId"
                                                             class="dropdown-item">Copy</router-link>
                                                     </li>
                                                     <li>
@@ -159,7 +159,6 @@
 </template>
 
 <script>
-import * as navbar from "@/services/navbar.service";
 import { getTokenInfo } from '@/services/account.service';
 import { searchUser, deleteUser } from "@/services/user.service";
 import { emitter } from "@/services/emitter.service";
@@ -174,8 +173,6 @@ export default {
         pagination: new Object(),
     }),
     mounted() {
-        navbar.init(window.location.pathname);
-
         this.pagination.currentPage = 1;
         this.pagination.pageSize = 15;
 

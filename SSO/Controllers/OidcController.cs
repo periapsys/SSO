@@ -2,7 +2,9 @@
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
-using SSO.Business.Authentication.Queries;
+using SSO.Business.Authentication.Queries.GetAccessToken;
+using SSO.Business.Authentication.Queries.InitLogin;
+using SSO.Business.Authentication.Queries.SwitchApp;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;

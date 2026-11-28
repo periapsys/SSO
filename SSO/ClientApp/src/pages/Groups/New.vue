@@ -4,7 +4,7 @@
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <router-link to="../main">Main</router-link>
+            <router-link to="../">Main</router-link>
           </li>
           <li class="breadcrumb-item">
             <router-link to="../groups">Groups</router-link>
@@ -54,13 +54,11 @@
 <script>
 import { addGroup } from "@/services/group.service";
 import { emitter } from "@/services/emitter.service";
-import * as navbar from "@/services/navbar.service";
 export default {
   data: () => ({
     group: new Object(),
   }),
   mounted() {
-    navbar.init(window.location.pathname);
   },
   methods: {
     onSubmit() {

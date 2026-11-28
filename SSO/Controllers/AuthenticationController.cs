@@ -2,9 +2,15 @@
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.Authentication;
-using SSO.Business.Authentication.Commands;
-using SSO.Business.Authentication.Queries;
-using SSO.Business.Captchas.Queries;
+using SSO.Business.Authentication.Commands.PasswordRecovery;
+using SSO.Business.Authentication.Commands.ResetPassword;
+using SSO.Business.Authentication.Queries.CheckResetPasswordToken;
+using SSO.Business.Authentication.Queries.GetAccessToken;
+using SSO.Business.Authentication.Queries.InitLogin;
+using SSO.Business.Authentication.Queries.Login;
+using SSO.Business.Authentication.Queries.LoginToSystem;
+using SSO.Business.Authentication.Queries.SwitchApp;
+using SSO.Business.Captchas.Queries.ValidateCaptcha;
 using SSO.Filters;
 using System.ComponentModel.DataAnnotations;
 using System.Web;
@@ -114,7 +120,7 @@ namespace SSO.Controllers
         [HttpGet("logout")]
         [EnableCors("AllowAnyOrigin")]
         [ApiExplorerSettings(GroupName = "System")]
-        public async Task<IActionResult> Logout([FromQuery] Guid? applicationId, [FromQuery, Url(ErrorMessage = "Not a valid Uri.")] string? callbackUrl)
+        public async Task<IActionResult> Logout([FromQuery] Guid? applicationId, [FromQuery, Url(ErrorMessage = "Not a valid Uri.")] string? callbackUrl, [FromQuery] Guid? realmId)
         {
             Response.Cookies.Delete("token");
             Response.Cookies.Delete("system");
@@ -122,7 +128,7 @@ namespace SSO.Controllers
             if (applicationId is not null && callbackUrl is not null)
                 return await Init(new InitLoginQuery { ApplicationId = applicationId, CallbackUrl = callbackUrl });
 
-            return Redirect($"{Request.Scheme}://{Request.Host}");
+            return Redirect($"{Request.Scheme}://{Request.Host}" + (realmId.HasValue ? $"?realm={realmId}" : ""));
         }
 
         /// <summary>
@@ -144,15 +150,18 @@ namespace SSO.Controllers
         /// Request for password recovery
         /// </summary>
         /// <param name="param"></param>
+        /// <param name="realm"></param>
         /// <returns></returns>
         [HttpPost("forgotpassword")]
-        public async Task<IActionResult> ForgotPassword([FromBody] PasswordRecoveryCommand param)
+        public async Task<IActionResult> ForgotPassword([FromBody] PasswordRecoveryCommand param, [FromQuery] Guid? realm, [FromQuery] Guid? appId)
         {
             var baseUrl = !string.IsNullOrEmpty(Request.Headers["Referer"])
                     ? new Uri(Request.Headers["Referer"].ToString()).GetLeftPart(UriPartial.Authority)
                     : $"{Request.Scheme}://{Request.Host}";
 
             param.BaseUrl = baseUrl;
+            param.RealmId = realm;
+            param.AppId = appId;
 
             await _mediator.Send(new ValidateCaptchaQuery { Captcha = param.Captcha });
 

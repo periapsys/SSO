@@ -21,7 +21,7 @@ namespace SSO.Infrastructure.Mailer
             using var smtp = new SmtpClient();
             await smtp.ConnectAsync(smtpSettings!.SmtpServer, smtpSettings!.Port, MailKit.Security.SecureSocketOptions.StartTls);
             await smtp.AuthenticateAsync(smtpSettings!.Username, smtpSettings!.Password);
-            await smtp.SendAsync(email);
+            await smtp.SendAsync(new SmtpSendRequest(email));
             await smtp.DisconnectAsync(true);
         }
     }

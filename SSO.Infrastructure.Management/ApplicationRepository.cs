@@ -50,6 +50,7 @@ namespace SSO.Infrastructure.Management
         {
             return await _context.Applications
                 .Include(x => x.Realm).ThenInclude(x => x.IdpSettingsCollection)
+                .Include(x => x.Realm).ThenInclude(x => x.RealmMailerSettings)
                 .FirstOrDefaultAsync(predicate);
         }
 

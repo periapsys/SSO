@@ -48,6 +48,7 @@
 import { loadCaptcha } from '@/services/captcha.service';
 import { forgotPassword } from "@/services/authentication.service";
 import { emitter } from '@/services/emitter.service';
+import { getVisitorId } from "@/services/fingerprint.service"
 
 export default {
     data: () => ({
@@ -56,12 +57,10 @@ export default {
         captchaId: '',
         captchaAnswer: ''
     }),
-    created() {
-        document.title = 'Forgot Password';
-    },
+    async mounted() {
+        const visitorId = await getVisitorId();
 
-    mounted() {
-        this.getCaptcha();
+        this.getCaptcha(visitorId);
     },
     methods: {
         submit() {

@@ -2,8 +2,9 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SSO.Business.ApplicationPermissions;
-using SSO.Business.ApplicationPermissions.Commands;
-using SSO.Business.ApplicationPermissions.Queries;
+using SSO.Business.ApplicationPermissions.Commands.CreateAppPermission;
+using SSO.Business.ApplicationPermissions.Commands.RemoveAppPermission;
+using SSO.Business.ApplicationPermissions.Queries.GetAppPermissionsByAppId;
 using SSO.Business.Applications;
 using SSO.Filters;
 

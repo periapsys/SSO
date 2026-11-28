@@ -3,8 +3,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Query;
 using SSO.Business.ApplicationUserRoles;
-using SSO.Business.ApplicationUsers.Commands;
-using SSO.Business.ApplicationUsers.Queries;
+using SSO.Business.ApplicationUsers.Commands.RemoveAppUser;
+using SSO.Business.ApplicationUsers.Queries.GetUsersByApplicationId;
 using SSO.Business.Users;
 using SSO.Filters;
 

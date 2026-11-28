@@ -24,7 +24,7 @@
                             <!--//col-->
 
                             <div class="col-auto">
-                                <router-link to="/groups/new" class="btn app-btn-primary"><i
+                                <router-link to="/main/groups/new" class="btn app-btn-primary"><i
                                         class="bi bi-plus-lg"></i>&nbsp;Create
                                     New</router-link>
                             </div>
@@ -86,7 +86,7 @@
                                                 </button>
                                                 <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton1">
                                                     <li>
-                                                        <router-link :to="'/groups/edit/' + i.groupId"
+                                                        <router-link :to="'/main/groups/edit/' + i.groupId"
                                                             class="dropdown-item">Edit/View</router-link>
                                                     </li>                                         
                                                     <li>
@@ -136,7 +136,6 @@
 </template>
 
 <script>
-import * as navbar from "@/services/navbar.service";
 import { getTokenInfo } from '@/services/account.service';
 import { searchGroup, deleteGroup } from "@/services/group.service";
 import { emitter } from "@/services/emitter.service";
@@ -151,8 +150,6 @@ export default {
         pagination: new Object(),
     }),
     mounted() {
-        navbar.init(window.location.pathname);
-
         this.pagination.currentPage = 1;
         this.pagination.pageSize = 15;
 

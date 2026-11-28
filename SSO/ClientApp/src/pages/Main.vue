@@ -36,9 +36,9 @@
                         <!--//app-card-body-->
                         <div class="app-card-footer p-4 mt-auto">
                             <div class="btn-group">
-                                <router-link to="/applications/new" class="btn app-btn-secondary">Create
+                                <router-link to="/main/applications/new" class="btn app-btn-secondary">Create
                                     New</router-link>
-                                <router-link to="/applications" class="btn app-btn-secondary">Manage</router-link>
+                                <router-link to="/main/applications" class="btn app-btn-secondary">Manage</router-link>
                             </div>
                         </div>
                         <!--//app-card-footer-->
@@ -79,8 +79,8 @@
                         <!--//app-card-body-->
                         <div class="app-card-footer p-4 mt-auto">
                             <div class="btn-group">
-                                <router-link to="/users/new" class="btn app-btn-secondary">Create New</router-link>
-                                <router-link to="/users" class="btn app-btn-secondary">Manage</router-link>
+                                <router-link to="/main/users/new" class="btn app-btn-secondary">Create New</router-link>
+                                <router-link to="/main/users" class="btn app-btn-secondary">Manage</router-link>
                             </div>
                         </div>
                         <!--//app-card-footer-->
@@ -121,8 +121,8 @@
                         <!--//app-card-body-->
                         <div class="app-card-footer p-4 mt-auto">
                             <div class="btn-group">
-                                <router-link to="/groups/new" class="btn app-btn-secondary">Create New</router-link>
-                                <router-link to="/groups" class="btn app-btn-secondary">Manage</router-link>
+                                <router-link to="/main/groups/new" class="btn app-btn-secondary">Create New</router-link>
+                                <router-link to="/main/groups" class="btn app-btn-secondary">Manage</router-link>
                             </div>
                         </div>
                         <!--//app-card-footer-->

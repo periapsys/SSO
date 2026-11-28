@@ -6,13 +6,14 @@ using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.OData;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using NLog.Web;
 using OwaspHeaders.Core.Enums;
 using OwaspHeaders.Core.Extensions;
 using OwaspHeaders.Core.Models;
 using SSO;
 using SSO.Business;
-using SSO.Business.Authentication.Handlers;
-using SSO.Business.Mappings;
+using SSO.Business.Applications;
+using SSO.Business.Authentication.Queries.Login;
 using SSO.Domain.Management.Interfaces;
 using SSO.Filters;
 using SSO.Infrastructure;
@@ -30,10 +31,13 @@ using VueCliMiddleware;
 
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Logging.ClearProviders();
+builder.Host.UseNLog();
+
 var modelBuilder = ODataModelBuilderFactory.Create();
 
 builder.Services.AddControllers(options => {
-    options.Filters.Add(new GlobalExceptionFilter());
+    options.Filters.Add<GlobalExceptionFilter>();
 }).AddOData(
     options => options.Select().Filter().OrderBy().Expand().Count().SetMaxTop(null).AddRouteComponents(
         "odata",
@@ -51,7 +55,7 @@ else
     builder.Services.ApplySqlServerServiceCollection(builder.Configuration);
 
 builder.Services.AddMemoryCache();
-builder.Services.AddAutoMapper(typeof(ApplicationProfile).Assembly);
+builder.Services.AddAutoMapper(typeof(MappingProfile).Assembly);
 
 builder.Services.AddMediatR(cfg => cfg.RegisterServicesFromAssemblyContaining<LoginQueryHandler>());
 

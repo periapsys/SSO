@@ -5,7 +5,7 @@
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
           <li class="breadcrumb-item">
-            <router-link to="../main">Main</router-link>
+            <router-link to="../">Main</router-link>
           </li>
           <li class="breadcrumb-item">
             <router-link to="../applications">Applications</router-link>
@@ -50,13 +50,11 @@
 <script>
 import { addApp } from "@/services/application.service";
 import { emitter } from "@/services/emitter.service";
-import * as navbar from "@/services/navbar.service";
 export default {
   data: () => ({
     application: new Object(),
   }),
   mounted() {
-    navbar.init(window.location.pathname);
   },
   methods: {
     onSubmit() {

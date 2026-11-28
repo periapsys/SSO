@@ -9,9 +9,9 @@ namespace SSO.Domain.Management.Interfaces
 
         Task ChangePassword(ApplicationUser applicationUser, string password, ApplicationUser? author = null, object? args = null);
 
-        Task<IEnumerable<Application>> GetApplications(Guid userId);
+        Task<IEnumerable<Application>> GetApplications(Guid userId, Guid? realmId);
 
-        Task<IEnumerable<Group>> GetGroups(Guid userId);
+        Task<IEnumerable<Group>> GetGroups(Guid userId, Guid? realmId);
 
         Task<IEnumerable<Realm>> GetRealms(Guid userId);
     }
