@@ -17,18 +17,22 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Checkout repository
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # Install Java 21
       - name: Setup JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
 
+      # Verify Java installation
       - name: Verify Java version
         run: java -version
 
+      # Run SonarCloud analysis
       - name: Analyze with SonarCloud
         uses: SonarSource/sonarcloud-github-action@v2
         env:
@@ -39,4 +43,5 @@ jobs:
             -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION_KEY }}
             -Dsonar.exclusions=.github/**
             -Dsonar.coverage.exclusions=**
+            -Dsonar.scanner.skipJreProvisioning=false
           projectBaseDir: .
