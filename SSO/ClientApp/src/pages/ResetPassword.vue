@@ -8,7 +8,7 @@
 				<div class="auth-form-container text-start">
 					<form class="auth-form login-form" @submit.prevent="submit()">
 						<div class="mb-3">
-							<label>New password</label>
+							<label for="new-password">New password</label>
 							<div class="input-group">
 								<input type="password" id="new-password" class="form-control signin-password"
 									placeholder="New password" required="required" v-model="param.newPassword"
@@ -24,7 +24,7 @@
 
 						</div><!--//form-group-->
 						<div class="mb-3">
-							<label>Repeat password</label>
+							<label for="re-new-password">Repeat password</label>
 							<div class="input-group">
 								<input type="password" id="re-new-password" class="form-control signin-password"
 									placeholder="New password" required="required" v-model="param.repeatPassword"
